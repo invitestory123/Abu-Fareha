@@ -21,10 +21,10 @@ function Unit({ value, label }: { value: number; label: string }) {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={text}
-            initial={{ y: "60%", opacity: 0, filter: "blur(6px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: "-60%", opacity: 0, filter: "blur(6px)" }}
-            transition={{ type: "spring", stiffness: 340, damping: 30 }}
+            initial={{ y: "45%", opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: "-45%", opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="font-display text-3xl font-semibold tabular-nums text-gold sm:text-4xl drop-shadow-[0_2px_8px_rgba(230,195,110,0.3)]"
           >
             {text}

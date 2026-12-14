@@ -1,15 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -73,48 +65,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Abu Talha & Dr. Fareha Noor — Dawat-e-Walima" },
-      { name: "description", content: "You are cordially invited to celebrate the Dawat-e-Walima of Abu Talha and Dr. Fareha Noor on Sunday, 3 January 2027 at Firayalal Banquets, Ranchi." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://abu-fareha.inviteby.top/" },
-      { property: "og:title", content: "Abu Talha & Dr. Fareha Noor — Dawat-e-Walima" },
-      { property: "og:description", content: "You are cordially invited to celebrate the Dawat-e-Walima of Abu Talha and Dr. Fareha Noor on Sunday, 3 January 2027 at Firayalal Banquets, Ranchi." },
-      { property: "og:image", content: "https://abu-fareha.inviteby.top/og-image.jpg" },
-      { property: "og:image:secure_url", content: "https://abu-fareha.inviteby.top/og-image.jpg" },
-      { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Abu Talha & Dr. Fareha Noor — Dawat-e-Walima" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Abu Talha & Dr. Fareha Noor — Dawat-e-Walima" },
-      { name: "twitter:description", content: "You are cordially invited to celebrate the Dawat-e-Walima of Abu Talha and Dr. Fareha Noor on Sunday, 3 January 2027 at Firayalal Banquets, Ranchi." },
-      { name: "twitter:image", content: "https://abu-fareha.inviteby.top/og-image.jpg" },
-
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap",
-      },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    ],
-
-  }),
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
-
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();

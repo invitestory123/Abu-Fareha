@@ -28,11 +28,15 @@ export function WithRegardsSection() {
         className="relative overflow-hidden rounded-[2.5rem] border border-[#e5c178]/50 bg-gradient-to-b from-[#0e2756] via-[#091b3e] to-[#051129] p-6 sm:p-10 text-center shadow-[0_30px_70px_rgba(0,0,0,0.85),0_0_40px_rgba(20,50,110,0.4)]"
       >
         {/* Subtle Watermark Mandala Background */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-10 bg-center bg-no-repeat bg-cover"
-          style={{
-            backgroundImage: `url('https://media.invitestory.in/emerald-nikah/images/mandala.png')`,
-          }}
+        <img
+          src="./images/mandala.webp"
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          width={640}
+          height={640}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-10"
         />
 
         {/* Ambient Glow */}
@@ -54,7 +58,8 @@ export function WithRegardsSection() {
         {/* Emotional Quote (with 'dance' removed as requested) */}
         <div className="relative z-10 mt-8 px-2 sm:px-4">
           <p className="font-display text-base sm:text-lg italic leading-relaxed text-[#f4eedb] drop-shadow-md">
-            “Your presence is the blessing we wish for most. Come dine with us, and let us begin forever surrounded by the people we love.”
+            “Your presence is the blessing we wish for most. Come dine with us, and let us begin
+            forever surrounded by the people we love.”
           </p>
         </div>
 
@@ -103,7 +108,8 @@ export function WithRegardsSection() {
             Fareha &amp; Abu Talha
           </p>
           <p className="mt-3 inline-flex items-center gap-1.5 text-[0.62rem] sm:text-[0.68rem] uppercase tracking-[0.35em] text-[#d6c7a3]">
-            Made with <Heart className="h-3 w-3 fill-amber-400 text-amber-400 inline" /> for our favourite people
+            Made with <Heart className="h-3 w-3 fill-amber-400 text-amber-400 inline" /> for our
+            favourite people
           </p>
         </div>
 
@@ -184,10 +190,42 @@ export function WithRegardsSection() {
               />
             </g>
             {/* Water / Pad Base Curved Lines */}
-            <ellipse cx="250" cy="115" rx="230" ry="18" fill="none" stroke="rgba(100, 170, 255, 0.25)" strokeWidth="1" />
-            <ellipse cx="250" cy="120" rx="170" ry="12" fill="none" stroke="rgba(229, 193, 120, 0.35)" strokeWidth="0.8" />
-            <ellipse cx="120" cy="110" rx="70" ry="10" fill="none" stroke="rgba(100, 170, 255, 0.2)" strokeWidth="1" />
-            <ellipse cx="380" cy="110" rx="70" ry="10" fill="none" stroke="rgba(100, 170, 255, 0.2)" strokeWidth="1" />
+            <ellipse
+              cx="250"
+              cy="115"
+              rx="230"
+              ry="18"
+              fill="none"
+              stroke="rgba(100, 170, 255, 0.25)"
+              strokeWidth="1"
+            />
+            <ellipse
+              cx="250"
+              cy="120"
+              rx="170"
+              ry="12"
+              fill="none"
+              stroke="rgba(229, 193, 120, 0.35)"
+              strokeWidth="0.8"
+            />
+            <ellipse
+              cx="120"
+              cy="110"
+              rx="70"
+              ry="10"
+              fill="none"
+              stroke="rgba(100, 170, 255, 0.2)"
+              strokeWidth="1"
+            />
+            <ellipse
+              cx="380"
+              cy="110"
+              rx="70"
+              ry="10"
+              fill="none"
+              stroke="rgba(100, 170, 255, 0.2)"
+              strokeWidth="1"
+            />
           </svg>
         </div>
       </motion.div>

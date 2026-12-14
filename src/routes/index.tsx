@@ -123,11 +123,13 @@ function Hero() {
     >
       {/* Background Image with Deep Velvet Emerald Veil */}
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/hero-bg.jpg"
+        src="./images/hero-bg.webp"
         alt=""
         aria-hidden
-        width={1024}
-        height={1536}
+        fetchPriority="high"
+        decoding="async"
+        width={960}
+        height={1440}
         className="absolute inset-0 h-full w-full object-cover scale-105"
       />
       <Aurora className="mix-blend-screen opacity-85" />
@@ -135,21 +137,21 @@ function Hero() {
 
       {/* Floating Velvet Roses & Floral Accents */}
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/roses.png"
+        src="./images/roses.webp"
         alt=""
         aria-hidden
-        loading="lazy"
-        width={1024}
-        height={1024}
+        decoding="async"
+        width={640}
+        height={640}
         className="float-slow pointer-events-none absolute -left-12 -top-6 w-52 opacity-95 drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] sm:w-72"
       />
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/daisies.png"
+        src="./images/daisies.webp"
         alt=""
         aria-hidden
-        loading="lazy"
-        width={1024}
-        height={1024}
+        decoding="async"
+        width={560}
+        height={560}
         className="float-slow pointer-events-none absolute -bottom-8 -right-10 w-44 opacity-90 drop-shadow-[0_20px_35px_rgba(0,0,0,0.8)] sm:w-60"
       />
 
@@ -187,7 +189,8 @@ function Hero() {
             بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
           </p>
           <p className="mx-auto mt-2 max-w-xs text-[0.68rem] font-light leading-relaxed tracking-wider text-cream/80">
-            “May Allah bless you both, shower His blessings upon you, and unite you together in goodness.”
+            “May Allah bless you both, shower His blessings upon you, and unite you together in
+            goodness.”
           </p>
         </motion.div>
 
@@ -250,7 +253,9 @@ function Hero() {
               <div className="my-5 sm:my-6 flex items-center justify-center">
                 <div className="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent via-[#b88c3a] to-transparent" />
                 <div className="mx-3 grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-full border border-[#b88c3a] bg-gradient-to-b from-[#faf5eb] to-[#eedcba] shadow-md">
-                  <span className="font-script text-xl sm:text-2xl text-[#1a382d] font-bold">&amp;</span>
+                  <span className="font-script text-xl sm:text-2xl text-[#1a382d] font-bold">
+                    &amp;
+                  </span>
                 </div>
                 <div className="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent via-[#b88c3a] to-transparent" />
               </div>
@@ -317,11 +322,13 @@ function QuranicVerse() {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-gold/10 via-transparent to-gold/10" />
           <Sparkles className="mx-auto h-5 w-5 text-gold mb-3" />
           <p className="font-arabic text-xl sm:text-3xl leading-loose text-gold-bright drop-shadow-[0_2px_12px_rgba(247,230,184,0.4)]">
-            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+            وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا
+            وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
           </p>
           <div className="gold-rule mx-auto my-5 w-28" />
           <p className="font-display text-sm sm:text-base italic leading-relaxed text-cream/90">
-            “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”
+            “And of His signs is that He created for you from yourselves mates that you may find
+            tranquility in them; and He placed between you affection and mercy.”
           </p>
           <p className="mt-3 text-[0.65rem] uppercase tracking-[0.35em] font-semibold text-gold">
             Surah Ar-Rum · 30:21
@@ -335,13 +342,13 @@ function QuranicVerse() {
 function Couple() {
   const people = [
     {
-      img: "https://media.invitestory.in/emerald-nikah/images/groom.jpg",
+      img: "./images/groom.webp",
       name: "Abu Talha",
       role: "The Groom",
       note: "Embarking on this sacred journey of companionship, family devotion, and everlasting faith.",
     },
     {
-      img: "https://media.invitestory.in/emerald-nikah/images/bride.jpg",
+      img: "./images/bride.webp",
       name: "Dr. Fareha Noor",
       role: "The Bride",
       note: "Radiant with grace, intellect, and gentle compassion, stepping into forever with joyous devotion.",
@@ -372,8 +379,9 @@ function Couple() {
                     src={p.img}
                     alt={`${p.role}, ${p.name}`}
                     loading="lazy"
-                    width={896}
-                    height={1152}
+                    decoding="async"
+                    width={600}
+                    height={771}
                     className="h-60 w-60 sm:h-64 sm:w-64 rounded-[46%_54%_50%_50%/50%_46%_54%_50%] object-cover"
                   />
                 </div>
@@ -403,12 +411,13 @@ function CountdownSection() {
   return (
     <section className="relative overflow-hidden px-6 py-20">
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/mandala.png"
+        src="./images/mandala.webp"
         alt=""
         aria-hidden
         loading="lazy"
-        width={1024}
-        height={1024}
+        decoding="async"
+        width={640}
+        height={640}
         className="pointer-events-none absolute left-1/2 top-1/2 w-[140%] -translate-x-1/2 -translate-y-1/2 opacity-15 spin-very-slow"
       />
       <div className="relative mx-auto max-w-md text-center">
@@ -470,7 +479,9 @@ function Details() {
           <div className="gold-rule my-6" />
 
           <div className="space-y-1.5">
-            <p className="font-display text-2xl sm:text-3xl font-semibold text-cream">{VENUE_NAME}</p>
+            <p className="font-display text-2xl sm:text-3xl font-semibold text-cream">
+              {VENUE_NAME}
+            </p>
             <p className="flex items-start justify-center gap-2 text-xs sm:text-sm leading-relaxed text-cream/80 max-w-xs mx-auto">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <span>{VENUE_ADDRESS}</span>
@@ -525,11 +536,12 @@ function Details() {
         <div className="glass-tile overflow-hidden group">
           <div className="relative overflow-hidden h-48 w-full">
             <img
-              src="https://media.invitestory.in/emerald-nikah/images/map.jpg"
+              src="./images/map.webp"
               alt="Firayalal Banquets venue map"
               loading="lazy"
-              width={1024}
-              height={768}
+              decoding="async"
+              width={800}
+              height={600}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/90 via-transparent to-transparent" />
@@ -543,7 +555,8 @@ function Details() {
           <div className="p-5 sm:p-6">
             <p className="font-display text-xl font-semibold text-cream">Firayalal Banquets</p>
             <p className="mt-1 text-xs text-cream/70">
-              Station Road / Main Road near Overbridge, Ranchi, Jharkhand. Valet &amp; on-site guest parking available.
+              Station Road / Main Road near Overbridge, Ranchi, Jharkhand. Valet &amp; on-site guest
+              parking available.
             </p>
             <motion.a
               href={MAPS_URL}
@@ -567,36 +580,40 @@ function Footer() {
     <footer className="relative overflow-hidden px-6 pb-20 pt-16">
       <Aurora className="opacity-75" />
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/mandala.png"
+        src="./images/mandala.webp"
         alt=""
         aria-hidden
         loading="lazy"
-        width={1024}
-        height={1024}
+        decoding="async"
+        width={640}
+        height={640}
         className="pointer-events-none absolute -bottom-24 left-1/2 w-[160%] -translate-x-1/2 opacity-[0.14] spin-very-slow"
       />
       <img
-        src="https://media.invitestory.in/emerald-nikah/images/roses.png"
+        src="./images/roses.webp"
         alt=""
         aria-hidden
         loading="lazy"
-        width={1024}
-        height={1024}
+        decoding="async"
+        width={640}
+        height={640}
         className="float-slow pointer-events-none absolute -right-14 top-4 w-40 opacity-80"
       />
       <div className="relative mx-auto max-w-md text-center">
         <img
-          src="https://media.invitestory.in/emerald-nikah/images/divider.png"
+          src="./images/divider.webp"
           alt=""
           aria-hidden
           loading="lazy"
-          width={1024}
-          height={512}
+          decoding="async"
+          width={480}
+          height={240}
           className="mx-auto w-48 opacity-80"
         />
         <Reveal className="mt-6">
           <p className="font-display text-2xl sm:text-3xl italic leading-relaxed text-cream/90">
-            “May He unite your hearts in goodness, strengthen you with patience, and grant you harmony, prosperity, and everlasting happiness.”
+            “May He unite your hearts in goodness, strengthen you with patience, and grant you
+            harmony, prosperity, and everlasting happiness.”
           </p>
         </Reveal>
         <Reveal delay={0.1}>
