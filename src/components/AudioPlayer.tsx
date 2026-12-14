@@ -11,8 +11,18 @@ const UNLOCK_EVENTS = [
   "click",
 ] as const;
 
+declare global {
+  interface Window {
+    __invitationOpened?: boolean;
+  }
+}
+
 export function AudioPlayer() {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(() => {
+    if (typeof document === "undefined") return false;
+    const existing = document.getElementById("walima-audio") as HTMLAudioElement | null;
+    return Boolean(existing && !existing.paused);
+  });
   const [isMuted, setIsMuted] = useState(false);
   const [needsGesture, setNeedsGesture] = useState(false);
 
@@ -28,10 +38,25 @@ export function AudioPlayer() {
   }, []);
 
   useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+    let audio = document.getElementById("walima-audio") as HTMLAudioElement | null;
+    let ownsElement = false;
+
+    if (!audio) {
+      audio = new Audio("./audio.mp3");
+      audio.loop = true;
+      audio.preload = "auto";
+      ownsElement = true;
+    }
 
     audio.volume = 0.55;
+    audioRef.current = audio;
+
+    if (!audio.paused) {
+      unlockedRef.current = true;
+      setIsPlaying(true);
+      setNeedsGesture(false);
+    }
+    setIsMuted(audio.muted);
 
     const handleEnded = () => setIsPlaying(false);
     const handlePause = () => setIsPlaying(false);
@@ -42,8 +67,16 @@ export function AudioPlayer() {
     };
 
     const attemptPlay = (fromGesture: boolean) => {
-      if (!audioRef.current || userPausedRef.current || unlockedRef.current) return;
-      const playPromise = audioRef.current.play();
+      const current = audioRef.current;
+      if (!current || userPausedRef.current || unlockedRef.current) return;
+      if (!current.paused) {
+        unlockedRef.current = true;
+        setIsPlaying(true);
+        setNeedsGesture(false);
+        return;
+      }
+
+      const playPromise = current.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
@@ -53,7 +86,7 @@ export function AudioPlayer() {
             detachUnlockListeners(handleFirstInteraction);
           })
           .catch(() => {
-            if (!fromGesture && !userPausedRef.current) {
+            if (!fromGesture && !userPausedRef.current && window.__invitationOpened) {
               setNeedsGesture(true);
             }
           });
@@ -61,19 +94,19 @@ export function AudioPlayer() {
     };
 
     const handleFirstInteraction = (e: Event) => {
+      if (!window.__invitationOpened) return;
       if (userPausedRef.current || unlockedRef.current) {
         detachUnlockListeners(handleFirstInteraction);
         return;
       }
-      // Let the player's own buttons handle clicks inside the widget
       if (e.target instanceof Node && containerRef.current?.contains(e.target)) {
         return;
       }
       attemptPlay(true);
     };
 
-    const handleCanPlay = () => {
-      if (!unlockedRef.current && !userPausedRef.current && audio.paused) {
+    const handleInvitationOpened = () => {
+      if (audioRef.current && audioRef.current.paused && !userPausedRef.current) {
         attemptPlay(false);
       }
     };
@@ -81,22 +114,25 @@ export function AudioPlayer() {
     audio.addEventListener("ended", handleEnded);
     audio.addEventListener("pause", handlePause);
     audio.addEventListener("play", handlePlay);
-    audio.addEventListener("canplay", handleCanPlay, { once: true });
+    window.addEventListener("walima:opened", handleInvitationOpened);
 
     for (const evt of UNLOCK_EVENTS) {
       document.addEventListener(evt, handleFirstInteraction, { capture: true, passive: true });
     }
 
-    // Try immediate autoplay on load (works on browsers/environments that permit it)
-    attemptPlay(false);
+    if (window.__invitationOpened && audio.paused && !userPausedRef.current) {
+      attemptPlay(false);
+    }
 
     return () => {
       audio.removeEventListener("ended", handleEnded);
       audio.removeEventListener("pause", handlePause);
       audio.removeEventListener("play", handlePlay);
-      audio.removeEventListener("canplay", handleCanPlay);
+      window.removeEventListener("walima:opened", handleInvitationOpened);
       detachUnlockListeners(handleFirstInteraction);
-      audio.pause();
+      if (ownsElement) {
+        audio.pause();
+      }
     };
   }, [detachUnlockListeners]);
 
@@ -136,8 +172,6 @@ export function AudioPlayer() {
 
   return (
     <div ref={containerRef} className="fixed bottom-6 right-5 z-40 flex flex-col items-end gap-2">
-      <audio ref={audioRef} src="./audio.mp3" loop preload="auto" playsInline />
-
       <AnimatePresence>
         {needsGesture && !isPlaying && (
           <motion.div

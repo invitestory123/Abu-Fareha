@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import {
   CalendarPlus,
   Clock,
@@ -14,10 +14,11 @@ import {
 
 import { Aurora } from "@/components/Aurora";
 import { Countdown } from "@/components/Countdown";
-import { ParticlesCanvas } from "@/components/ParticlesCanvas";
 import { AudioPlayer } from "@/components/AudioPlayer";
-import { TimelineSection } from "@/components/TimelineSection";
-import { WithRegardsSection } from "@/components/WithRegardsSection";
+
+const ParticlesCanvas = lazy(() => import("@/components/ParticlesCanvas"));
+const TimelineSection = lazy(() => import("@/components/TimelineSection"));
+const WithRegardsSection = lazy(() => import("@/components/WithRegardsSection"));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -157,12 +158,7 @@ function Hero() {
 
       <motion.div style={{ y, opacity: fade }} className="relative z-10 w-full max-w-lg">
         {/* Royal Bismillah Arch Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center"
-        >
+        <div className="text-center">
           {/* Ornate Gold Arch Crest SVG */}
           <div className="mx-auto flex items-center justify-center gap-3">
             <div className="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-gold to-transparent" />
@@ -192,15 +188,10 @@ function Hero() {
             “May Allah bless you both, shower His blessings upon you, and unite you together in
             goodness.”
           </p>
-        </motion.div>
+        </div>
 
         {/* Imperial Royal Invitation Card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-8 group"
-        >
+        <div className="relative mt-8 group">
           {/* Card Outer Glow & Background */}
           <div className="relative rounded-[2rem] border-2 border-gold/60 bg-[#faf5eb] p-6 sm:p-10 text-center shadow-[0_35px_80px_rgba(0,0,0,0.9),0_0_40px_rgba(229,193,120,0.25)] overflow-hidden">
             {/* Inner Double Hairline Gold Frame */}
@@ -291,15 +282,10 @@ function Hero() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Date Stamp Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-          className="mt-7 flex flex-col items-center justify-center text-center"
-        >
+        <div className="mt-7 flex flex-col items-center justify-center text-center">
           <div className="gold-badge px-6 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md border border-gold/60">
             <p className="text-xs sm:text-sm uppercase tracking-[0.35em] font-semibold text-gold-bright">
               Sunday · 03 January 2027
@@ -308,7 +294,7 @@ function Hero() {
           <p className="mt-2.5 text-[0.68rem] uppercase tracking-[0.3em] font-medium text-cream/70">
             Firayalal Banquets · Ranchi
           </p>
-        </motion.div>
+        </div>
       </motion.div>
     </section>
   );
@@ -632,16 +618,22 @@ function Footer() {
 function Invitation() {
   return (
     <main className="min-h-screen bg-emerald-deep relative selection:bg-gold selection:text-ink">
-      <ParticlesCanvas />
+      <Suspense fallback={null}>
+        <ParticlesCanvas />
+      </Suspense>
       <AudioPlayer />
 
       <Hero />
       <QuranicVerse />
       <Couple />
       <CountdownSection />
-      <TimelineSection />
+      <Suspense fallback={null}>
+        <TimelineSection />
+      </Suspense>
       <Details />
-      <WithRegardsSection />
+      <Suspense fallback={null}>
+        <WithRegardsSection />
+      </Suspense>
       <Footer />
     </main>
   );
